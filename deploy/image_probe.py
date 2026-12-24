@@ -1,4 +1,4 @@
-#!/usr/bin/python3
+#!/usr/bin/env python3
 """Read-only sips metadata replacement for Linux; never modifies source bytes."""
 import sys,warnings
 from PIL import Image
