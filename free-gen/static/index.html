@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>自由生图</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="side-top">
+        <div class="brand">
+          <div class="brand-icon">F</div>
+          <div>
+            <strong>自由生图</strong>
+            <small>ChatGPT 风格自定义</small>
+          </div>
+        </div>
+        <button id="newChat" type="button">＋ 新对话</button>
+        <input id="sideSearch" class="side-search" type="search" placeholder="搜索对话…" autocomplete="off">
+      </div>
+      <div class="side-scroll">
+        <div class="side-section">
+          <div class="side-section-head">
+            <span>项目</span>
+            <button id="newProjectBtn" class="ghost-btn" type="button" title="新建项目">＋</button>
+          </div>
+          <div id="projectList" class="project-list"></div>
+        </div>
+        <div class="side-section">
+          <div class="side-section-head"><span>最近对话</span></div>
+          <div id="convList" class="conv-list"></div>
+          <button id="loadMoreBtn" class="ghost-btn load-more" type="button" hidden>加载更多</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="main">
+      <header class="main-header">
+        <div class="title-wrap">
+          <h1 id="chatTitle" contenteditable="false" spellcheck="false">新对话</h1>
+          <button id="renameBtn" class="ghost-btn" type="button" title="重命名">✎</button>
+        </div>
+        <div id="connStatus" class="status">连接中…</div>
+      </header>
+
+      <div class="messages" id="messages">
+        <div class="empty" id="emptyState">
+          <h2>自由自定义生图</h2>
+          <p>上传任意参考图，用自然语言描述，像 ChatGPT 一样多轮修改。</p>
+        </div>
+        <div class="thread" id="thread" hidden></div>
+      </div>
+
+      <div class="composer-wrap">
+        <div class="composer" id="composer">
+          <div class="composer-chips" id="composerChips"></div>
+          <div class="attach-preview" id="attachPreview"></div>
+          <textarea id="prompt" placeholder="描述你想生成或修改的内容…" rows="1"></textarea>
+          <div class="composer-bottom">
+            <div class="tools">
+              <button id="attachBtn" type="button" title="附图片">＋ 图片</button>
+              <button id="ratioBtn" type="button" title="比例">比例 · <span id="ratioLabel">跟随原图</span></button>
+              <button id="maskBtn" type="button" title="局部涂抹" hidden>局部涂抹</button>
+              <input id="fileInput" type="file" accept="image/*" multiple hidden>
+            </div>
+            <button id="sendBtn" class="primary" type="button">发送</button>
+          </div>
+          <div class="error" id="formError" hidden></div>
+          <div class="ratio-pop" id="ratioPop" hidden>
+            <div class="ratio-pop-title">图片比例</div>
+            <div class="ratio-grid" id="ratioGrid"></div>
+            <div class="ratio-custom">
+              <span>自定义</span>
+              <input id="ratioW" type="number" min="1" max="9999" placeholder="W">
+              <span>:</span>
+              <input id="ratioH" type="number" min="1" max="9999" placeholder="H">
+              <button id="ratioCustomApply" type="button">应用</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="maskModal" hidden>
+    <div class="modal mask-modal">
+      <h3>局部涂抹</h3>
+      <p class="status">涂抹要修改的区域。发送时会自动生成「原图 + 高亮标注图」引导模型只改涂抹处。</p>
+      <div class="tools mask-tools">
+        <div class="tool-toggle">
+          <button id="brushTool" class="active" type="button">画笔</button>
+          <button id="eraserTool" type="button">橡皮擦</button>
+        </div>
+        <label class="brush-label">大小 <input id="brushSize" type="range" min="8" max="96" value="28"></label>
+        <button id="undoMask" type="button">撤销</button>
+        <button id="clearMask" type="button">清空</button>
+      </div>
+      <div class="mask-stage" id="maskStage">
+        <img id="maskBase" alt="蒙版底图">
+        <canvas id="maskCanvas"></canvas>
+      </div>
+      <div class="modal-actions">
+        <button id="cancelMask" type="button">取消</button>
+        <button id="applyMask" class="primary" type="button">使用涂抹</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lightbox-bar">
+      <button id="lbClose" type="button">关闭</button>
+      <div class="lightbox-actions">
+        <button id="lbDownload" type="button">下载原图</button>
+        <button id="lbMask" type="button">局部涂抹</button>
+        <button id="lbRef" type="button">引用继续改</button>
+      </div>
+    </div>
+    <img id="lbImage" alt="预览">
+  </div>
+
+  <div class="menu-pop" id="itemMenu" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
