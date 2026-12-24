@@ -1,0 +1,37 @@
+{
+  "systemVersion": "2.0.0",
+  "edition": "five-module-cockpit-reverse-proxy",
+  "status": "mac-user-accepted-free-gen; offline-tests-passed-on-linux; not-yet-published",
+  "modules": {
+    "reference": "car-light-direct-20261021.20",
+    "replacement": "car-light-product-20261022.10",
+    "listing": "E31-all-category-trace-audit-20261026 + UI1",
+    "retouch": "retouch-rules-20261023.35",
+    "freeGen": "free-gen 05, ChatGPT-style, gateway path /free/"
+  },
+  "previousRelease": {
+    "modules": 4,
+    "repository": "https://github.com/ManonDuu/Headlight-Image-Generation-System",
+    "unchanged": true
+  },
+  "repository": {
+    "target": "ManonDuu/Headlight-Image-Generation-System-v2",
+    "planned": "new public repository",
+    "uploaded": false
+  },
+  "validation": {
+    "paidImageCalls": 0,
+    "windows": "not-verified"
+  },
+  "excluded": [
+    "secrets/",
+    ".env",
+    "real image-proxy.json",
+    "user images",
+    "conversation data",
+    "runtime data",
+    "logs",
+    "__pycache__",
+    ".git"
+  ]
+}
